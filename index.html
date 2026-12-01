@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Artvanta | Learn Art Step by Step – Colour, Composition &amp; Drawing Basics</title>
+<meta name="description" content="Artvanta explains the elements of art, colour theory, composition and art history in simple lessons. Get the free Art Starter Guide for beginners.">
+
+<!-- ====== GOOGLE ADS / ANALYTICS TAG: yahan apna gtag.js code paste karein ======
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-XXXXXXXXX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-XXXXXXXXX');
+</script>
+=================================================================== -->
+
+<style>
+:root{
+  --bg:#fffaf3; --bg2:#fff3e2; --card:#ffffff; --line:#eadfce;
+  --ink:#241a14; --muted:#6f6258; --terra:#d4572b; --plum:#6d2e8c; --teal:#13867f; --gold:#f2b134;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+h1,h2,h3,.serif{font-family:Georgia,"Times New Roman",serif}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 26px;border-radius:999px;font-weight:700;font-size:16px;border:0;cursor:pointer;transition:.2s;font-family:inherit}
+.btn-main{background:var(--terra);color:#fff;box-shadow:0 10px 26px rgba(212,87,43,.32)}
+.btn-main:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(212,87,43,.45)}
+.btn-ghost{border:1.5px solid var(--ink);color:var(--ink);background:transparent}
+.btn-ghost:hover{background:var(--ink);color:#fff}
+
+header{position:sticky;top:0;z-index:50;background:rgba(255,250,243,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:24px;font-family:Georgia,serif}
+.palette{width:34px;height:34px;border-radius:50%;background:conic-gradient(var(--terra),var(--gold),var(--teal),var(--plum),var(--terra));position:relative}
+.palette::after{content:"";position:absolute;inset:11px;border-radius:50%;background:var(--bg)}
+.logo b{color:var(--terra)}
+.nav-links{display:flex;gap:26px;font-size:15px;color:var(--muted);font-weight:600}
+.nav-links a:hover{color:var(--terra)}
+.nav .btn{padding:10px 20px;font-size:15px}
+@media(max-width:900px){.nav-links{display:none}}
+
+.hero{position:relative;padding:72px 0 84px;overflow:hidden;background:
+  radial-gradient(520px 340px at 90% 10%,rgba(19,134,127,.16),transparent 65%),
+  radial-gradient(480px 320px at 5% 80%,rgba(242,177,52,.22),transparent 65%),
+  radial-gradient(420px 300px at 60% 100%,rgba(109,46,140,.12),transparent 65%),var(--bg)}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.tag{display:inline-block;background:#fff;border:1px solid var(--line);color:var(--terra);padding:6px 14px;border-radius:99px;font-size:12.5px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:20px}
+h1{font-size:clamp(36px,5.4vw,60px);line-height:1.06;letter-spacing:-1px;font-weight:700}
+h1 em{color:var(--terra);font-style:italic}
+.lead{font-size:19px;color:var(--muted);margin:20px 0 28px;max-width:560px}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap}
+.proof{display:flex;gap:22px;flex-wrap:wrap;margin-top:28px;font-size:14px;color:var(--muted);font-weight:600}
+.proof span::before{content:"●";color:var(--teal);margin-right:7px;font-size:10px;vertical-align:middle}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:0 24px 60px rgba(90,60,30,.14)}
+.card h3{font-size:24px;margin-bottom:4px}
+.card .sub{color:var(--muted);font-size:14px;margin-bottom:18px}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:13px;font-weight:700;margin-bottom:5px}
+.field input,.field select{width:100%;padding:12px 14px;border:1px solid #d9ccb9;border-radius:12px;font:inherit;font-size:15px;background:#fffdf9;color:var(--ink)}
+.field input:focus,.field select:focus{outline:0;border-color:var(--terra);box-shadow:0 0 0 3px rgba(212,87,43,.16)}
+.consent{display:flex;gap:8px;font-size:12px;color:var(--muted);margin:6px 0 14px;align-items:flex-start}
+.consent input{margin-top:3px;accent-color:var(--terra)}
+.consent a{color:var(--terra);text-decoration:underline}
+.card .btn{width:100%}
+.hp{position:absolute;left:-9999px}
+.form-ok{display:none;text-align:center;padding:24px 6px}
+.form-ok .tick{width:56px;height:56px;border-radius:50%;background:rgba(19,134,127,.14);color:var(--teal);display:grid;place-items:center;font-size:28px;margin:0 auto 12px}
+@media(max-width:920px){.hero-grid{grid-template-columns:1fr}}
+
+section{padding:84px 0}
+.alt{background:var(--bg2)}
+.eyebrow{color:var(--terra);font-weight:800;font-size:13px;letter-spacing:1.6px;text-transform:uppercase}
+.sec-title{font-size:clamp(28px,4vw,42px);line-height:1.15;margin:10px 0 14px;letter-spacing:-.5px}
+.sec-sub{color:var(--muted);font-size:18px;max-width:680px}
+.center{text-align:center}.center .sec-sub{margin:0 auto}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.two p{color:var(--muted);font-size:17px;margin-bottom:16px}
+.two p b{color:var(--ink)}
+.quote{border-left:3px solid var(--terra);padding:6px 0 6px 18px;font-family:Georgia,serif;font-size:20px;font-style:italic;margin-top:22px}
+.canvas{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 24px 60px rgba(90,60,30,.14);transform:rotate(1.5deg)}
+.canvas svg{display:block;width:100%;height:auto;border-radius:10px}
+.canvas figcaption{font-size:12.5px;color:var(--muted);padding:12px 4px 0;text-align:center}
+@media(max-width:900px){.two{grid-template-columns:1fr}.canvas{transform:none}}
+
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:46px;text-align:left}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;transition:.25s}
+.tile:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(90,60,30,.12);border-color:var(--terra)}
+.sw{width:46px;height:46px;border-radius:14px;margin-bottom:14px;display:grid;place-items:center;font-size:22px;color:#fff}
+.tile h3{font-size:21px;margin-bottom:8px}.tile p{color:var(--muted);font-size:15.5px}
+.tile small{display:block;margin-top:12px;color:var(--terra);font-size:13.5px;font-weight:600}
+@media(max-width:900px){.grid3{grid-template-columns:1fr}}
+
+/* colour tool */
+.tool{max-width:900px;margin:44px auto 0;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:32px;text-align:left;box-shadow:0 20px 50px rgba(90,60,30,.1)}
+.tool label{font-weight:700;font-size:14px;display:block;margin-bottom:8px}
+.hue{-webkit-appearance:none;appearance:none;width:100%;height:14px;border-radius:99px;outline:0;background:linear-gradient(90deg,hsl(0,75%,55%),hsl(60,75%,55%),hsl(120,75%,45%),hsl(180,75%,45%),hsl(240,75%,60%),hsl(300,75%,55%),hsl(360,75%,55%))}
+.hue::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:#fff;border:3px solid var(--ink);cursor:pointer}
+.hue::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:3px solid var(--ink);cursor:pointer}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 18px}
+.tabs button{padding:9px 18px;border-radius:99px;border:1.5px solid var(--line);background:#fff;font:inherit;font-weight:700;font-size:14px;cursor:pointer;color:var(--muted)}
+.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.swatches{display:flex;gap:10px;height:110px}
+.swatches div{flex:1;border-radius:16px;display:flex;align-items:flex-end;padding:10px;font-size:12px;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45)}
+#harmText{margin-top:16px;color:var(--muted);font-size:15.5px}
+#harmText b{color:var(--ink)}
+
+/* history */
+.tl{max-width:760px;margin:46px auto 0;position:relative;text-align:left}
+.tl::before{content:"";position:absolute;left:18px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.ev{position:relative;padding:0 0 28px 56px}
+.ev::before{content:"";position:absolute;left:10px;top:6px;width:18px;height:18px;border-radius:50%;background:var(--bg);border:3px solid var(--terra)}
+.ev b{font-family:Georgia,serif;color:var(--terra);font-size:20px}
+.ev h4{font-size:17px;margin:2px 0}.ev p{color:var(--muted);font-size:15px}
+
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:46px;text-align:left}
+.step{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px}
+.step .ph{font-size:12px;font-weight:800;letter-spacing:1.4px;color:var(--teal);margin-bottom:10px;display:block}
+.step h3{font-size:20px;margin-bottom:8px}.step p{font-size:14.5px;color:var(--muted)}
+@media(max-width:900px){.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.steps{grid-template-columns:1fr}}
+
+.who{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:44px;text-align:left}
+.who div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.who b{display:block;font-size:17px;margin-bottom:6px}.who span{color:var(--muted);font-size:14.5px}
+@media(max-width:900px){.who{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.who{grid-template-columns:1fr}}
+
+.faq{max-width:780px;margin:44px auto 0;text-align:left}
+details{border:1px solid var(--line);border-radius:16px;padding:18px 22px;margin-bottom:12px;background:var(--card)}
+summary{cursor:pointer;font-weight:700;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:22px;color:var(--terra);line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);margin-top:10px;font-size:15.5px}
+details a{color:var(--terra);text-decoration:underline}
+
+.cta{border-radius:30px;padding:60px 28px;text-align:center;color:#fff;background:linear-gradient(135deg,var(--terra),var(--plum))}
+.cta h2{font-size:clamp(28px,4vw,42px);margin-bottom:10px}
+.cta p{opacity:.92;font-size:18px;margin-bottom:26px}
+.cta .btn{background:#fff;color:var(--terra)}
+
+footer{background:#1d1510;color:#b9aa9c;padding:56px 0 28px;margin-top:84px}
+.f-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+footer h5{color:#fff;margin-bottom:14px;font-size:15px}
+footer ul{list-style:none;display:grid;gap:9px;font-size:14.5px}
+footer a:hover{color:var(--gold)}
+footer .logo{color:#fff}
+footer .palette::after{background:#1d1510}
+.disclaimer{margin-top:36px;padding:20px 22px;border:1px solid rgba(255,255,255,.14);border-radius:14px;font-size:12.5px;line-height:1.75;background:rgba(255,255,255,.03)}
+.disclaimer b{color:#fff}
+.copy{margin-top:22px;padding-top:20px;border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:13px}
+@media(max-width:760px){.f-grid{grid-template-columns:1fr}}
+
+.mcta{display:none;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 14px;background:var(--bg);border-top:1px solid var(--line);gap:10px}
+.mcta .btn{flex:1;padding:12px}
+@media(max-width:760px){.mcta{display:flex}footer{padding-bottom:90px}}
+@media(max-width:600px){.swatches{height:90px}.swatches div{font-size:10.5px;padding:6px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo"><div class="palette"></div><span>Art<b>vanta</b></span></a>
+    <nav class="nav-links">
+      <a href="#why">Why Art</a>
+      <a href="#elements">Elements of Art</a>
+      <a href="#colour">Colour Tool</a>
+      <a href="#history">Art History</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a href="#guide" class="btn btn-main">Free Guide</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="tag">Art education · Drawing · Colour · Composition</span>
+      <h1>See the world like an artist. <em>Learn art, step by step.</em></h1>
+      <p class="lead">Artvanta explains how art actually works — line, shape, colour, light and composition — in simple lessons for beginners, students and creative minds of every age.</p>
+      <div class="cta-row">
+        <a href="#guide" class="btn btn-main">Get the Free Art Starter Guide →</a>
+        <a href="#elements" class="btn btn-ghost">Start Learning</a>
+      </div>
+      <div class="proof">
+        <span>No experience needed</span>
+        <span>Simple, practical lessons</span>
+        <span>Free colour tool</span>
+      </div>
+    </div>
+
+    <div class="card" id="guide">
+      <div id="formBox">
+        <h3>Free Art Starter Guide</h3>
+        <p class="sub">A short guide to the 7 elements of art, basic colour theory and a 7-day beginner practice plan — plus new Artvanta lessons by email.</p>
+        <form id="leadForm" novalidate>
+          <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off">
+          <div class="field"><label for="name">Your name *</label><input id="name" name="name" type="text" placeholder="Full name" required></div>
+          <div class="field"><label for="email">Email *</label><input id="email" name="email" type="email" placeholder="you@email.com" required></div>
+          <div class="field"><label for="phone">Phone / WhatsApp (optional)</label><input id="phone" name="phone" type="tel" placeholder="+91 98765 43210"></div>
+          <div class="field"><label for="int">I want to learn</label>
+            <select id="int" name="interest">
+              <option>Drawing &amp; sketching</option>
+              <option>Painting &amp; colour</option>
+              <option>Digital art basics</option>
+              <option>Art appreciation &amp; history</option>
+            </select>
+          </div>
+          <label class="consent"><input type="checkbox" id="agree" required>
+            <span>I agree to receive the guide and related updates from Artvanta, and accept the <a href="privacy.html" target="_blank">Privacy Policy</a> and <a href="terms.html" target="_blank">Terms &amp; Conditions</a>.</span>
+          </label>
+          <button class="btn btn-main" type="submit">Send Me the Free Guide</button>
+        </form>
+      </div>
+      <div class="form-ok" id="formOk">
+        <div class="tick">✓</div>
+        <h3>Thank you!</h3>
+        <p class="sub">Your request has been received. Please check your inbox shortly.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WHY ART -->
+<section id="why">
+  <div class="wrap two">
+    <div>
+      <div class="eyebrow">The big idea</div>
+      <h2 class="sec-title">Art is a way of seeing, thinking and expressing</h2>
+      <p>Many people believe art is a talent you’re born with. In reality, it’s a <b>set of skills</b> — observing carefully, simplifying what you see, and making deliberate choices about shape, colour and space.</p>
+      <p>Studying art also trains <b>attention, patience and creative problem-solving</b>. It helps you notice details in everyday life and communicate ideas that words cannot easily carry.</p>
+      <p>Artvanta breaks art down into clear building blocks, so you can learn like you would learn any other skill: one concept and one practice at a time.</p>
+      <div class="quote">You don’t need talent to begin — you need curiosity and regular practice.</div>
+    </div>
+    <figure class="canvas">
+      <svg viewBox="0 0 400 280" role="img" aria-label="Abstract illustration of shapes and colours">
+        <rect width="400" height="280" fill="#fff3e2"/>
+        <circle cx="290" cy="80" r="46" fill="#f2b134"/>
+        <path d="M0 210 Q90 120 180 190 T400 170 V280 H0Z" fill="#13867f"/>
+        <path d="M0 240 Q120 170 230 230 T400 215 V280 H0Z" fill="#6d2e8c" opacity=".88"/>
+        <rect x="70" y="60" width="64" height="64" rx="10" fill="#d4572b" transform="rotate(14 102 92)"/>
+        <path d="M40 40 L60 20 L80 40" stroke="#241a14" stroke-width="3" fill="none" stroke-linecap="round"/>
+      </svg>
+      <figcaption>Simple shapes + a limited palette: composition and colour create mood.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ELEMENTS -->
+<section id="elements" class="alt">
+  <div class="wrap center">
+    <div class="eyebrow">The foundations</div>
+    <h2 class="sec-title">The elements of art: your visual alphabet</h2>
+    <p class="sec-sub">Every drawing, painting or design — from a doodle to a mural — is built from these elements.</p>
+    <div class="grid3">
+      <div class="tile"><div class="sw" style="background:var(--terra)">✎</div><h3>Line</h3><p>A mark that connects two points. Lines can be thick or thin, smooth or rough, and they create outlines, movement and emotion.</p><small>Practice: draw 10 different kinds of lines.</small></div>
+      <div class="tile"><div class="sw" style="background:var(--teal)">◆</div><h3>Shape &amp; Form</h3><p>Shapes are flat (circle, square, triangle). Forms add depth (sphere, cube, cone). Almost everything can be simplified into these.</p><small>Practice: sketch household objects as basic forms.</small></div>
+      <div class="tile"><div class="sw" style="background:var(--plum)">◐</div><h3>Value (Light &amp; Dark)</h3><p>Value is how light or dark something is. It creates volume, contrast and drama — and matters even more than colour.</p><small>Practice: shade a simple 5-step grey scale.</small></div>
+      <div class="tile"><div class="sw" style="background:var(--gold)">●</div><h3>Colour</h3><p>Colour sets mood and draws attention. It has hue (the colour), saturation (intensity) and brightness (lightness).</p><small>Practice: mix three tints of one colour.</small></div>
+      <div class="tile"><div class="sw" style="background:#3b6ea5">▦</div><h3>Texture</h3><p>Texture is how a surface looks or feels — rough, smooth, soft, hard. Artists create it with brushwork, shading and pattern.</p><small>Practice: make rubbings of leaves and fabrics.</small></div>
+      <div class="tile"><div class="sw" style="background:#9b7a3c">⬚</div><h3>Space &amp; Composition</h3><p>Space is the area in and around objects. Composition is how you arrange everything so the eye knows where to look.</p><small>Practice: crop one photo three different ways.</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- COLOUR TOOL -->
+<section id="colour">
+  <div class="wrap center">
+    <div class="eyebrow">Free interactive tool</div>
+    <h2 class="sec-title">Explore colour harmony</h2>
+    <p class="sec-sub">Colours look good together when they follow a relationship on the colour wheel. Move the slider and pick a harmony to see it.</p>
+    <div class="tool">
+      <label for="hue">Choose a base colour</label>
+      <input type="range" id="hue" class="hue" min="0" max="359" value="12">
+      <div class="tabs" id="tabs">
+        <button data-m="comp" class="on">Complementary</button>
+        <button data-m="analog">Analogous</button>
+        <button data-m="triad">Triadic</button>
+        <button data-m="split">Split-complementary</button>
+      </div>
+      <div class="swatches" id="sw"></div>
+      <p id="harmText"></p>
+    </div>
+  </div>
+</section>
+
+<!-- HISTORY -->
+<section id="history" class="alt">
+  <div class="wrap center">
+    <div class="eyebrow">A short journey</div>
+    <h2 class="sec-title">How art changed through time</h2>
+    <p class="sec-sub">Each movement began as a new way of seeing. Knowing them helps you understand why art looks the way it does.</p>
+    <div class="tl">
+      <div class="ev"><b>Prehistoric</b><h4>The first marks</h4><p>Early humans painted and carved on cave walls, showing that making images is one of our oldest impulses.</p></div>
+      <div class="ev"><b>Renaissance</b><h4>Realism and perspective</h4><p>Artists in Europe studied anatomy, light and linear perspective to depict the world with striking depth and accuracy.</p></div>
+      <div class="ev"><b>Impressionism</b><h4>Capturing light and moment</h4><p>Painters moved outdoors and used quick brushstrokes and bright colour to capture fleeting impressions of light.</p></div>
+      <div class="ev"><b>Modern art</b><h4>Breaking the rules</h4><p>Movements such as Cubism and Abstraction explored form, emotion and ideas instead of copying reality.</p></div>
+      <div class="ev"><b>Today</b><h4>Digital and everywhere</h4><p>Tablets, software and social media let anyone create and share art, blending traditional skills with new tools.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRACTICE PLAN -->
+<section>
+  <div class="wrap center">
+    <div class="eyebrow">How to begin</div>
+    <h2 class="sec-title">A simple 4-step practice routine</h2>
+    <div class="steps">
+      <div class="step"><span class="ph">STEP 1</span><h3>Observe</h3><p>Look at an object for a full minute before drawing. Notice its shapes, edges and light.</p></div>
+      <div class="step"><span class="ph">STEP 2</span><h3>Simplify</h3><p>Break it into basic shapes first. Details come last, not first.</p></div>
+      <div class="step"><span class="ph">STEP 3</span><h3>Practise daily</h3><p>Ten to fifteen minutes a day beats one long session a month.</p></div>
+      <div class="step"><span class="ph">STEP 4</span><h3>Review</h3><p>Compare your work over weeks. Progress is easiest to see over time.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHO -->
+<section class="alt">
+  <div class="wrap center">
+    <div class="eyebrow">Who it’s for</div>
+    <h2 class="sec-title">Made for every kind of beginner</h2>
+    <div class="who">
+      <div><b>Absolute beginners</b><span>Start from zero with gentle, clear lessons.</span></div>
+      <div><b>Students</b><span>Build a foundation for design, architecture or fine arts.</span></div>
+      <div><b>Hobbyists</b><span>Turn casual doodling into confident, intentional work.</span></div>
+      <div><b>Parents &amp; teachers</b><span>Find ideas to encourage creativity in kids and classrooms.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap center">
+    <div class="eyebrow">FAQ</div>
+    <h2 class="sec-title">Common questions</h2>
+    <div class="faq">
+      <details><summary>Does Artvanta sell artworks or art supplies?</summary><p>No. Artvanta is an educational website about learning and understanding art. We do not sell artworks, prints, supplies or run an art marketplace.</p></details>
+      <details><summary>I’ve never drawn before. Can I still learn?</summary><p>Absolutely. Drawing and painting are skills that improve with guided practice. Our lessons start with the very basics.</p></details>
+      <details><summary>Is the Starter Guide really free?</summary><p>Yes. Share your name and email and we’ll send it to you. You can unsubscribe from updates at any time.</p></details>
+      <details><summary>What materials do I need?</summary><p>To start, a pencil, paper and an eraser are enough. As you progress, you can explore coloured pencils, paints or a digital tablet.</p></details>
+      <details><summary>Will I become a professional artist?</summary><p>Artvanta helps you build knowledge and skills, but we don’t promise specific results, careers or income. Progress depends on your practice and effort.</p></details>
+      <details><summary>How is my data used?</summary><p>Only to respond to your request and share relevant updates. See our <a href="privacy.html">Privacy Policy</a> for details.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section style="padding-bottom:0">
+  <div class="wrap">
+    <div class="cta">
+      <h2 class="serif">Pick up a pencil. Start today.</h2>
+      <p>Get your free Art Starter Guide with a 7-day beginner practice plan.</p>
+      <a href="#guide" class="btn">Get the Free Guide →</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <a href="#top" class="logo"><div class="palette"></div><span>Art<b style="color:var(--gold)">vanta</b></span></a>
+        <p style="margin-top:14px;font-size:14.5px;max-width:330px">An educational platform that explains the elements, colour and history of art for beginners, students and creative learners.</p>
+      </div>
+      <div>
+        <h5>Explore</h5>
+        <ul>
+          <li><a href="#why">Why Art</a></li>
+          <li><a href="#elements">Elements of Art</a></li>
+          <li><a href="#colour">Colour Tool</a></li>
+          <li><a href="#history">Art History</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Legal &amp; Contact</h5>
+        <ul>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms &amp; Conditions</a></li>
+          <!-- apni details daalein -->
+          <li>Email: <a href="mailto:hello@yourdomain.com">hello@yourdomain.com</a></li>
+          <li>Phone: +91 XXXXX XXXXX</li>
+          <li>Address: [Your Business Address, City, State, India]</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="disclaimer">
+      <b>Disclaimer:</b> Artvanta is an educational website. All content and tools are provided for general informational and learning purposes only. Artvanta does not sell artworks, prints or art supplies and does not operate an art marketplace. Names of art movements, historical periods, brands or products, if mentioned, are for educational reference only and belong to their respective owners; Artvanta is not affiliated with, endorsed by or sponsored by any museum, artist, brand, Google or any other platform. Illustrations on this site are original and for explanation only. <b>Skill improvement, artistic success, careers or income are not guaranteed</b> and depend on individual practice and circumstances. By submitting your details, you consent to be contacted regarding your request. See our <a href="privacy.html" style="text-decoration:underline">Privacy Policy</a> and <a href="terms.html" style="text-decoration:underline">Terms &amp; Conditions</a>.
+    </div>
+
+    <div class="copy">
+      <span>© <span id="yr">2026</span> Artvanta. All rights reserved.</span>
+      <span><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></span>
+    </div>
+  </div>
+</footer>
+
+<div class="mcta">
+  <a class="btn btn-ghost" href="#elements">Learn</a>
+  <a class="btn btn-main" href="#guide">Free Guide</a>
+</div>
+
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+// colour harmony tool
+var hue=document.getElementById('hue'), sw=document.getElementById('sw'), txt=document.getElementById('harmText'), mode='comp';
+var info={
+  comp:{offs:[0,180],t:'<b>Complementary</b> colours sit opposite each other on the wheel. They create strong contrast and energy — great for making a subject pop.'},
+  analog:{offs:[-30,0,30],t:'<b>Analogous</b> colours are neighbours on the wheel. They feel calm and harmonious, like a sunset or a forest.'},
+  triad:{offs:[0,120,240],t:'<b>Triadic</b> colours are evenly spaced around the wheel. They feel vibrant and balanced — use one as the main colour and the others as accents.'},
+  split:{offs:[0,150,210],t:'<b>Split-complementary</b> uses a base colour plus the two colours beside its opposite. You get contrast with less tension than a pure complement.'}
+};
+function render(){
+  var h=parseInt(hue.value,10), o=info[mode].offs, out='';
+  o.forEach(function(d){
+    var hh=(h+d+360)%360, c='hsl('+hh+',68%,52%)';
+    out+='<div style="background:'+c+'">'+hh+'°</div>';
+  });
+  sw.innerHTML=out; txt.innerHTML=info[mode].t;
+}
+hue.addEventListener('input',render);
+document.getElementById('tabs').addEventListener('click',function(e){
+  var b=e.target.closest('button'); if(!b) return;
+  mode=b.getAttribute('data-m');
+  [].forEach.call(this.children,function(x){x.classList.toggle('on',x===b)});
+  render();
+});
+render();
+
+// lead form
+var form=document.getElementById('leadForm');
+form.addEventListener('submit',function(e){
+  e.preventDefault();
+  if(form.website.value) return; // honeypot
+  var name=form.name.value.trim(), email=form.email.value.trim(), phone=form.phone.value.trim();
+  if(name.length<2) return alert('Please enter your name.');
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return alert('Please enter a valid email.');
+  if(phone && !/^[+()\d\s-]{8,16}$/.test(phone)) return alert('Please enter a valid phone number.');
+  if(!document.getElementById('agree').checked) return alert('Please accept the Privacy Policy and Terms.');
+
+  /* ====== YAHAN APNA BACKEND / FORM SERVICE JODEIN ======
+     fetch('https://formspree.io/f/XXXXXXX',{method:'POST',headers:{'Accept':'application/json'},body:new FormData(form)});
+  ======================================================== */
+  /* Google Ads conversion: gtag('event','conversion',{'send_to':'AW-XXXXXXXXX/XXXXXXXX'}); */
+
+  document.getElementById('formBox').style.display='none';
+  document.getElementById('formOk').style.display='block';
+});
+</script>
+</body>
+</html>
